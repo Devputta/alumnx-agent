@@ -28,19 +28,19 @@ export async function POST(request) {
     text = text.replace(/\S+@\S+\.\S+/g, '[email]').replace(/\+?\d[\d\s-]{8,}\d/g, '[phone]').slice(0, 8000);
     if (text.trim().length < 100) return fail('I could not read text in that file. Scanned images are not supported.');
 
-    const profile = await json('Extract from this resume JSON: {"skills":[],"experienceYears":0,"qualifications":[],"roles":[up to 2 short job titles that fit]}', text);
+    const profile = await json('Extract from this resume JSON: {"skills":[],"experienceYears":0,"qualifications":[],"roles":[up to 3 short job titles; put first the role the summary, skills and projects are aimed at, for example QA Engineer for a testing resume]}', text);
     const found = await searchJobs([
       { name: 'search_jobs_by_resume', args: { resumeText: text, topN: 8 } },
-      ...(profile.roles || []).slice(0, 2).map((r) => ({ name: 'search_jobs_by_keyword', args: { keyword: r, topN: 5 } })),
+      ...(profile.roles || []).slice(0, 3).map((r) => ({ name: 'search_jobs_by_keyword', args: { keyword: r, topN: 5 } })),
     ]);
-    const ranked = await json('Pick the 5 best jobs for this candidate, no duplicates, considering skills and experience level. List as missing any required skill the candidate does not mention, or "not stated" if requirements are not shown. Lower the score if required experience is higher than the candidate has. Use only jobs and links present in the results. Return {"jobs":[{"title":"","company":"","link":"","score":0,"why":"one short sentence","missing":["up to 3 skills"]}]} sorted by score out of 100.',
+    const ranked = await json('Pick up to 5 best jobs for this candidate. Rank jobs matching the first role in roles highest, and leave out unrelated job families such as product management or sales, no duplicates, considering skills and experience level. List as missing any required skill the candidate does not mention, or "not stated" if requirements are not shown. Lower the score if required experience is higher than the candidate has. Use only jobs and links present in the results. If a job does not show its required skills or experience, give it a score of at most 60 and set missing to [\"requirements not stated\"]. Never give above 90. Return {"jobs":[{"title":"","company":"","link":"","score":0,"why":"one short sentence","missing":["up to 3 skills"]}]} sorted by score out of 100.',
       `Candidate: ${JSON.stringify(profile)}\n\nSearch results:\n${found}`);
 
     const seen = new Set();
     const picked = Array.isArray(ranked) ? ranked.flatMap((x) => x.jobs || x) : ranked.jobs || [];
     const jobs = picked.filter((j) => j.link && found.includes(j.link) && !seen.has(j.link) && seen.add(j.link));
     console.log(`resume: ${picked.length} ranked, ${jobs.length} with portal links, ${found.length} result characters`);
-    const list = jobs.map((j, i) => `${i + 1}. **${j.title}**, ${j.company} (${j.score}% fit)\nWhy: ${j.why}\nMissing: ${(j.missing || []).join(', ') || 'none'}\n${j.link}`).join('\n\n');
+    const list = jobs.map((j, i) => `${i + 1}. **${j.title}**${j.company && !/not stated/i.test(j.company) ? `, ${j.company}` : ''} (${j.score}% fit)\nWhy: ${j.why}\nMissing: ${(j.missing || []).join(', ') || 'none'}\n${j.link}`).join('\n\n');
     const reply = jobs.length
       ? `**Your skills:** ${(profile.skills || []).slice(0, 10).join(', ')}\n**Experience:** ${profile.experienceYears ?? 'not stated'} years\n**Qualifications:** ${[].concat(profile.qualifications || []).join(', ') || 'not stated'}\n\n${list}`.slice(0, 3900)
       : 'I could not find matching jobs on the portal right now.';
