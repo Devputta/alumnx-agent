@@ -1,14 +1,29 @@
-# Alumnx AI Labs Assistant
+<p align="center"><img src="public/logo-readme.png" alt="Alumnx AI Labs" width="360"></p>
 
-A chat agent that answers questions from the Alumnx Knowledge Base, matches resumes to jobs on Alumnx Jobs, and shows usage on an admin dashboard.
+<h1 align="center">Alumnx AI Labs Assistant</h1>
+
+<p align="center">Ask about Alumnx, upload a resume, find matching jobs and track usage.</p>
+
+<p align="center">
+  <a href="https://alumnx-agent-two.vercel.app"><b>Live app</b></a> ·
+  <a href="https://www.loom.com/share/47ac6e89e194495aa16dd94ce1b781c6"><b>Demo video</b></a> ·
+  <a href="docs/Alumnx_Project_Report.pdf"><b>Project report</b></a>
+</p>
+
+---
 
 ## Features
-- Knowledge Base answers, with a clear reply when the information is not there
-- Saved chats per browser, with follow-up questions
-- PDF/DOCX resume upload, job search, re-ranking with fit score and missing skills
-- Happy / Neutral / Not happy feedback, with AI sentiment when none is given
-- Token and cost tracking by stage, query and conversation
-- Password-protected dashboard with PDF and CSV export
+
+| Area | What it does |
+|---|---|
+| Chat | Answers from the Knowledge Base, says when it does not know, keeps history per browser |
+| Resume | Reads PDF or DOCX, searches Alumnx Jobs, ranks matches with missing skills |
+| Feedback | Happy / Neutral / Not happy, with AI sentiment when none is given |
+| Dashboard | Password protected: question types, tokens, cost, PDF and CSV export |
+
+## Tech stack
+
+Next.js · React · Gemini 3.1 Flash-Lite · Alumnx Jobs MCP · Supabase · Vercel
 
 ## Architecture
 ```mermaid
