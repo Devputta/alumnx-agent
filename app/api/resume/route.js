@@ -39,6 +39,9 @@ export async function POST(request) {
     const seen = new Set();
     const picked = Array.isArray(ranked) ? ranked.flatMap((x) => x.jobs || x) : ranked.jobs || [];
     const jobs = picked.filter((j) => j.link && found.includes(j.link) && !seen.has(j.link) && seen.add(j.link));
+    // Enforce the score cap here, as the model does not always follow it
+    for (const j of jobs) j.score = Math.min(j.score, /not stated/i.test([].concat(j.missing || []).join()) ? 60 : 90);
+    jobs.sort((a, b) => b.score - a.score);
     console.log(`resume: ${picked.length} ranked, ${jobs.length} with portal links, ${found.length} result characters`);
     const list = jobs.map((j, i) => `${i + 1}. **${j.title}**${j.company && !/not stated/i.test(j.company) ? `, ${j.company}` : ''} (${j.score}% fit)\nWhy: ${j.why}\nMissing: ${(j.missing || []).join(', ') || 'none'}\n${j.link}`).join('\n\n');
     const reply = jobs.length
