@@ -1,5 +1,6 @@
 <p align="center"><img src="public/logo-readme.png" alt="Alumnx AI Labs" width="340"></p>
 
+<h1 align="center">Alumnx AI Labs Assistant</h1>
 <p align="center"><a href="https://alumnx-agent-two.vercel.app"><b>Live app</b></a> · <a href="https://www.loom.com/share/47ac6e89e194495aa16dd94ce1b781c6"><b>Demo video</b></a> · <a href="docs/Alumnx_Project_Report.pdf"><b>Project report</b></a></p>
 
 ## Table of Contents
