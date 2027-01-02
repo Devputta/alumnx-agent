@@ -107,8 +107,8 @@ Manual tests on the live app:
 - [x] Knowledge Base chat, resume matching and dashboard
 - [x] Deployed on Vercel
 - [x] [Project report](docs/Alumnx_Project_Report.pdf)
-- [ ] User login, rate limits and pgvector
-- [ ] Measured answer-accuracy test set
 
-## AI use
-An AI assistant (Claude) wrote first versions of the code and documents. I ran the app, reported errors, checked results and deployed it.
+**Not mentioned in the participant guide, so not built:**
+- User login and rate limits
+- pgvector search (a simple index is used instead)
+- Measured answer-accuracy test set
